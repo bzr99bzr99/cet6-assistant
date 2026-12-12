@@ -13,7 +13,7 @@
 
 ## 直接使用（推荐）
 
-从 [Releases](https://github.com/bzr99bzr99/cet6-assistant/releases/latest) 下载 `六级助手-v1.1.0-便携版.zip`，解压后双击 `六级助手.exe`。
+从 [Releases](https://github.com/bzr99bzr99/cet6-assistant/releases/latest) 下载 `cet6-assistant-v1.1.0-portable.zip`，解压后双击 `六级助手.exe`。
 
 从源码构建完成后，也可以双击根目录的 **`启动六级助手.bat`**，或直接运行：
 
