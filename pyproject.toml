@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cet6-assistant"
+version = "1.1.0"
+description = "六级助手 - 常驻托盘的六级单词学习工作台"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "WordMem Team" }]
+dependencies = [
+    "PySide6>=6.6",
+    "pyttsx3>=2.90",
+    "pywin32>=306",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pillow>=10.0",   # scripts/capture_screenshots.py 合成 GIF 用
+]
+
+[project.scripts]
+wordmem = "wordmem.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+wordmem = ["resources/data/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

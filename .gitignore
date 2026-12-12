@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.cache/
+.shots/
+user_data/
+*.zip
+# 用户数据（跟随主程序所在目录，含配置/数据库/日志）
+/WordMem/
+/六级助手数据/
+/dist/六级助手/六级助手数据/
+packaging/Languages/

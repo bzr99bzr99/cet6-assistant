@@ -1,0 +1,10 @@
+{
+ "default_book": "cet6_words.json",
+ "books": [
+  {
+   "file": "cet6_words.json",
+   "name": "CET6 词汇",
+   "description": "大学英语六级核心词汇（含音标与例句）"
+  }
+ ]
+}
