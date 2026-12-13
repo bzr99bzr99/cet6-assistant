@@ -103,6 +103,7 @@ def main() -> int:
 
     tray = window.tray
     tray.open_requested.connect(window.show_from_tray)
+    tray.hide_requested.connect(window.hide_to_tray)
     tray.new_requested.connect(lambda: _open_session(window, "new"))
     tray.review_requested.connect(lambda: _open_session(window, "review"))
     tray.spell_words_requested.connect(

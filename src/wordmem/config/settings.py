@@ -34,7 +34,8 @@ class AppConfig:
     reminder_times: list = field(default_factory=lambda: ["12:30", "20:30"])
     snooze_minutes: int = 15
     reminder_style: str = "tray"    # tray / popup
-    close_to_tray: bool = True
+    close_to_tray: bool = True      # 点关闭按钮时收进托盘（False 则退出）
+    minimize_to_tray: bool = True   # 点最小化按钮时收进托盘（不在任务栏保留）
     autostart: bool = False
     hotkey_enabled: bool = False
     hotkey: str = "Ctrl+Alt+W"

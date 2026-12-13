@@ -84,13 +84,13 @@ class ReminderTestCase(unittest.TestCase):
         self.scheduler.resume()
 
     def test_snooze_fires_again(self) -> None:
-        now = datetime.now().replace(second=0, microsecond=0) + timedelta(days=0)
+        now = datetime(2026, 9, 1, 12, 31)
         self.scheduler.check(now)
         self.assertEqual(len(self.fired), 1)
-        self.scheduler.snooze(1)
+        self.scheduler.snooze(1, now=now)
         self.scheduler.check(now + timedelta(seconds=30))
         self.assertEqual(len(self.fired), 1)
-        self.scheduler.check(datetime.now() + timedelta(seconds=61))
+        self.scheduler.check(now + timedelta(seconds=61))
         self.assertEqual(len(self.fired), 2)
 
 

@@ -9,6 +9,7 @@ from PySide6.QtWidgets import QMenu, QSystemTrayIcon
 
 class TrayIcon(QSystemTrayIcon):
     open_requested = Signal()
+    hide_requested = Signal()
     new_requested = Signal()
     review_requested = Signal()
     spell_words_requested = Signal()
@@ -22,6 +23,7 @@ class TrayIcon(QSystemTrayIcon):
         self.setToolTip("六级助手 · 今天也要背单词")
         menu = QMenu()
         act_open = QAction("打开工作台", menu)
+        act_hide = QAction("收进托盘", menu)
         act_new = QAction("学新词", menu)
         act_review = QAction("复习到期词", menu)
         act_spell_words = QAction("单词拼写", menu)
@@ -32,6 +34,7 @@ class TrayIcon(QSystemTrayIcon):
         act_quit = QAction("退出", menu)
 
         act_open.triggered.connect(self.open_requested)
+        act_hide.triggered.connect(self.hide_requested)
         act_new.triggered.connect(self.new_requested)
         act_review.triggered.connect(self.review_requested)
         act_spell_words.triggered.connect(self.spell_words_requested)
@@ -41,6 +44,7 @@ class TrayIcon(QSystemTrayIcon):
         act_quit.triggered.connect(self.quit_requested)
 
         menu.addAction(act_open)
+        menu.addAction(act_hide)
         menu.addSeparator()
         menu.addAction(act_new)
         menu.addAction(act_review)

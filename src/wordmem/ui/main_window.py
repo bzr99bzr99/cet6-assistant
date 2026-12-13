@@ -8,6 +8,7 @@ from ctypes import wintypes
 
 from PySide6.QtCore import (
     QEasingCurve,
+    QEvent,
     QPoint,
     QRectF,
     Qt,
@@ -186,6 +187,14 @@ class MainWindow(QWidget):
         self.title_bar.btn_dock.blockSignals(True)
         self.title_bar.btn_dock.setChecked(cfg.edge_dock)
         self.title_bar.btn_dock.blockSignals(False)
+        self._sync_tray_options()
+
+    def _sync_tray_options(self) -> None:
+        """关闭/最小化按钮行为变化时，同步提示和 Qt 的退出策略。"""
+        cfg = self.ctx.config
+        self.title_bar.btn_close.setToolTip(
+            "关闭到托盘，程序继续运行" if cfg.close_to_tray else "退出程序")
+        QApplication.setQuitOnLastWindowClosed(not cfg.close_to_tray)
 
     @staticmethod
     def _set_effect(widget: QWidget, opacity: float | None) -> None:
@@ -294,6 +303,7 @@ class MainWindow(QWidget):
             self._on_dock(enabled)
         elif enabled:
             self.edge_dock.refresh_geometry()
+        self._sync_tray_options()
 
     def showEvent(self, ev) -> None:  # noqa: N802
         super().showEvent(ev)
@@ -574,13 +584,36 @@ class MainWindow(QWidget):
         if (not self._force_quit and self.ctx.config.close_to_tray
                 and self.tray is not None):
             ev.ignore()
-            self.edge_dock.suspend()
-            self.hide()
-            self.tray.notify("六级助手", "已最小化到托盘，随时点我继续背单词。")
+            self.hide_to_tray("已最小化到托盘，随时点我继续背单词。")
             return
         self.edge_dock.stop()
         self.closed.emit()
         super().closeEvent(ev)
+
+    def hide_to_tray(self, message: str = "已收进托盘，点托盘图标继续。") -> None:
+        """隐藏到托盘；关闭按钮、托盘菜单和最小化共用。"""
+        if self.tray is None:
+            return
+        self.edge_dock.suspend()
+        self.hide()
+        self.tray.notify("六级助手", message)
+
+    def changeEvent(self, ev) -> None:  # noqa: N802
+        """最小化时按配置收进托盘，而不是留在任务栏。"""
+        super().changeEvent(ev)
+        if (ev.type() == QEvent.Type.WindowStateChange
+                and self.isMinimized()
+                and not self._force_quit
+                and self.ctx.config.minimize_to_tray
+                and self.tray is not None
+                and not self.isHidden()):
+            QTimer.singleShot(0, self._on_minimized)
+
+    def _on_minimized(self) -> None:
+        if (self.isMinimized() and not self.isHidden()
+                and not self._force_quit
+                and self.ctx.config.minimize_to_tray):
+            self.hide_to_tray("已收进托盘，点托盘图标继续。")
 
     # ------------------------------------------------------------ 托盘
     def show_from_tray(self) -> None:

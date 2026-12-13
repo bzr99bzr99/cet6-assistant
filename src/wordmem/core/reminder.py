@@ -44,9 +44,11 @@ class ReminderScheduler(QObject):
         self.due.emit("六级助手 · 提醒测试",
                       "到点啦：今天还有单词没复习，点我打开工作台。")
 
-    def snooze(self, minutes: int | None = None) -> None:
+    def snooze(self, minutes: int | None = None,
+               now: datetime | None = None) -> None:
         minutes = self.config.snooze_minutes if minutes is None else minutes
-        self._snooze_until = datetime.now() + timedelta(minutes=max(1, minutes))
+        base = now or datetime.now()
+        self._snooze_until = base + timedelta(minutes=max(1, minutes))
         self._snoozed_fired = False
 
     def pause_today(self) -> None:

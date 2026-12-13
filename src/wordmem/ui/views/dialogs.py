@@ -253,9 +253,6 @@ class SettingsDialog(BaseDialog):
         self.style_box.setCurrentIndex(
             1 if cfg.reminder_style == "popup" else 0)
         rl.addWidget(self._tile("提醒方式", self.style_box))
-        self.tray_close = Switch()
-        self.tray_close.setChecked(cfg.close_to_tray)
-        rl.addWidget(self._tile("关闭窗口时驻留托盘", self.tray_close))
         self.autostart_sw = Switch()
         self.autostart_sw.setChecked(cfg.autostart)
         rl.addWidget(self._tile("开机自启", self.autostart_sw))
@@ -331,6 +328,16 @@ class SettingsDialog(BaseDialog):
         wl = QVBoxLayout(window)
         wl.setContentsMargins(0, 8, 0, 0)
         wl.setSpacing(8)
+        self.tray_close = Switch()
+        self.tray_close.setChecked(cfg.close_to_tray)
+        wl.addWidget(self._tile(
+            "点关闭时收进托盘", self.tray_close,
+            "关闭后程序继续在托盘运行；关掉则点 × 直接退出"))
+        self.tray_min = Switch()
+        self.tray_min.setChecked(cfg.minimize_to_tray)
+        wl.addWidget(self._tile(
+            "点最小化时收进托盘", self.tray_min,
+            "不在任务栏留窗口，点托盘图标恢复"))
         self.edge_on = Switch()
         self.edge_on.setChecked(cfg.edge_dock)
         wl.addWidget(self._tile(
@@ -496,6 +503,7 @@ class SettingsDialog(BaseDialog):
         cfg.snooze_minutes = self.snooze_spin.value()
         cfg.reminder_style = self.style_box.currentData()
         cfg.close_to_tray = self.tray_close.isChecked()
+        cfg.minimize_to_tray = self.tray_min.isChecked()
         cfg.hotkey_enabled = self.hotkey_on.isChecked()
         cfg.hotkey = self.hotkey_edit.text().strip() or "Ctrl+Alt+W"
 
